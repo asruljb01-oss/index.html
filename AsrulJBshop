@@ -1,0 +1,270 @@
+<!DOCTYPE html><html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DavZ Hosting</title><style>
+body{margin:0;font-family:Arial;background:#eaf6f7}
+
+/* NAV */
+nav{
+display:flex;
+justify-content:space-between;
+padding:15px;
+background:#cfe9ea;
+font-weight:bold;
+}
+nav a{
+margin:0 10px;
+text-decoration:none;
+color:#0f8c90;
+}
+
+/* HERO */
+.hero{
+text-align:center;
+padding:50px 20px;
+background:#dff3f4;
+}
+
+/* SECTION */
+.section{
+padding:20px;
+text-align:center;
+}
+
+.btn{
+background:#1fb4bb;
+padding:10px 20px;
+border:none;
+color:white;
+border-radius:8px;
+cursor:pointer;
+}
+
+/* GRID */
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+gap:15px;
+padding:20px;
+}
+
+.box{
+background:white;
+padding:15px;
+border-radius:10px;
+box-shadow:0 3px 8px rgba(0,0,0,0.1);
+}
+
+.card{
+background:white;
+border-radius:12px;
+overflow:hidden;
+box-shadow:0 4px 10px rgba(0,0,0,0.1);
+transition:0.3s;
+}
+.card:hover{
+transform:scale(1.03);
+}
+.card img{
+width:100%;
+height:140px;
+object-fit:contain;
+padding:10px;
+background:#fff;
+}
+.card-body{
+padding:10px;
+}
+.card p{
+font-size:12px;
+}
+
+/* MODAL */
+.modal{
+display:none;
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.6);
+justify-content:center;
+align-items:center;
+}
+.box-form{
+background:white;
+padding:20px;
+border-radius:10px;
+width:300px;
+}
+input{
+width:100%;
+padding:10px;
+margin:5px 0;
+border-radius:6px;
+border:1px solid #ccc;
+}
+</style></head><body><nav>
+<div>🚀 DavZ Hosting</div>
+<div>
+<a href="#">Beranda</a>
+<a href="#produk">Produk</a>
+<a href="#kontak">Kontak</a>
+</div>
+</nav><div class="hero">
+<h1>Server Hosting Terbaik</h1>
+<p>Sahabat andalan untuk hosting panel, bot WhatsApp, dan server game terbaik untuk Anda.</p>
+<button class="btn" onclick="scrollToProduk()">⭐ Order Sekarang</button>
+</div><div class="section">
+<h2>Hosting Kami Mendukung</h2>
+<div class="grid">
+<div class="box">🤖 Bot WhatsApp</div>
+<div class="box">🎮 Minecraft</div>
+<div class="box">🚗 GTA RP</div>
+<div class="box">🌍 Terraria</div>
+</div>
+</div><div class="section">
+<h2>Fitur Unggulan</h2>
+<div class="grid">
+<div class="box">🛡 Anti DDoS</div>
+<div class="box">⚡ 99.9% Uptime</div>
+<div class="box">💬 Support Fast</div>
+<div class="box">💾 SSD Cepat</div>
+<div class="box">🚀 Instant Setup</div>
+<div class="box">✅ Garansi</div>
+</div>
+</div><div class="section" id="produk">
+<h2>Produk Kami</h2>
+<div class="grid" id="list"></div>
+</div><footer id="kontak" class="section">
+<p>📞 WhatsApp: 6282323053219</p>
+</footer><!-- POPUP --><div class="modal" id="popup">
+<div class="box-form">
+<h3 id="judul"></h3>
+<input id="nama" placeholder="Nama">
+<input id="jumlah" type="number" placeholder="Jumlah">
+<button class="btn" onclick="kirim()">Kirim Order</button>
+<button class="btn" onclick="tutup()">Batal</button>
+</div>
+</div><script>
+
+const nomor="6282323053219"
+
+/* ICON PTERODACTYL */
+const img="https://raw.githubusercontent.com/pterodactyl/panel/develop/public/themes/pterodactyl/images/pterodactyl.png"
+
+const produk=[
+{nama:"Panel DavZ 1GB",harga:1500,jenis:"panel",desk:"⚙️ RAM 1GB\n💾 Disk 1GB\n🧠 CPU 40%\n🛡 Garansi Replace\n📅 Aktif 30 Hari"},
+{nama:"Panel DavZ 2GB",harga:2500,jenis:"panel",desk:"⚙️ RAM 2GB\n💾 Disk 2GB\n🧠 CPU 60%\n🛡 Garansi Replace\n📅 Aktif 30 Hari"},
+{nama:"Panel DavZ 3GB",harga:3500,jenis:"panel",desk:"⚙️ RAM 3GB\n💾 Disk 3GB\n🧠 CPU 80%\n🛡 Garansi Replace\n📅 Aktif 30 Hari"},
+{nama:"Panel DavZ 4GB",harga:4500,jenis:"panel",desk:"⚙️ RAM 4GB\n💾 Disk 4GB\n🧠 CPU 100%\n🛡 Garansi Replace\n📅 Aktif 30 Hari"},
+{nama:"Panel DavZ 5GB",harga:5500,jenis:"panel",desk:"⚙️ RAM 5GB\n💾 Disk 5GB\n🧠 CPU 120%\n🛡 Garansi Replace\n📅 Aktif 30 Hari"},
+{nama:"Panel DavZ 6GB",harga:6500,jenis:"panel",desk:"⚙️ RAM 6GB\n💾 Disk 6GB\n🧠 CPU 140%\n🛡 Garansi Replace\n📅 Aktif 30 Hari"},
+{nama:"Panel DavZ 7GB",harga:7500,jenis:"panel",desk:"⚙️ RAM 7GB\n💾 Disk 7GB\n🧠 CPU 160%\n🛡 Garansi Replace\n📅 Aktif 30 Hari"},
+{nama:"Panel DavZ 8GB",harga:8500,jenis:"panel",desk:"⚙️ RAM 8GB\n💾 Disk 8GB\n🧠 CPU 180%\n🛡 Garansi Replace\n📅 Aktif 30 Hari"},
+{nama:"Panel DavZ 9GB",harga:9500,jenis:"panel",desk:"⚙️ RAM 9GB\n💾 Disk 9GB\n🧠 CPU 200%\n🛡 Garansi Replace\n📅 Aktif 30 Hari"},
+{nama:"Panel DavZ 10GB",harga:11000,jenis:"panel",desk:"⚙️ RAM 10GB\n💾 Disk 10GB\n🧠 CPU 220%\n🛡 Garansi Replace\n📅 Aktif 30 Hari"},
+{nama:"Reseller Panel",harga:10000,jenis:"role",desk:"🔥 Jual panel ke orang lain\n💰 Ambil untung sendiri\n♾ Pakai sepuasnya"},
+{nama:"Owner Panel",harga:15000,jenis:"role",desk:"🔥 Jual panel bebas\n📈 Bisa open reseller\n♾ Full akses"},
+{nama:"CEO Panel",harga:20000,jenis:"role",desk:"🔥 Semua akses terbuka\n💎 Jual + reseller + owner\n♾ Tanpa batas"}
+]
+
+let pilih
+
+function scrollToProduk(){
+document.getElementById("produk").scrollIntoView({behavior:"smooth"})
+}
+
+function load(){
+let list=document.getElementById("list")
+produk.forEach(p=>{
+list.innerHTML+=`
+<div class="card">
+<img src="${img}" onerror="this.src='https://via.placeholder.com/400'">
+<div class="card-body">
+<h3>${p.nama}</h3>
+<p>${p.desk.replace(/\n/g,"<br>")}</p>
+<h4>Rp ${p.harga}</h4>
+<button class="btn" onclick="buka('${p.nama}',${p.harga},'${p.jenis}')">Order</button>
+</div>
+</div>`
+})
+}
+
+function buka(n,h,j){
+pilih={nama:n,harga:h,jenis:j}
+popup.style.display="flex"
+judul.innerText=n
+
+if(j=="role"){
+jumlah.style.display="none"
+}else{
+jumlah.style.display="block"
+}
+}
+
+function tutup(){
+popup.style.display="none"
+}
+
+function kirim(){
+let nama=document.getElementById("nama").value
+let jumlahVal=document.getElementById("jumlah").value
+
+if(nama==""){alert("Isi nama");return}
+
+let total=pilih.harga
+let teks=""
+
+if(pilih.jenis=="panel"){
+if(jumlahVal==""||jumlahVal<=0){alert("Isi jumlah");return}
+total=pilih.harga*jumlahVal
+
+teks=`╭━━━〔 🔥 DAVZ HOSTING ORDER 🔥 〕━━━╮
+
+📦 Produk   : ${pilih.nama}
+💰 Harga    : Rp ${pilih.harga}
+👤 Nama     : ${nama}
+📊 Jumlah   : ${jumlahVal}
+
+💵 Total    : Rp ${total}
+
+⚡ Server   : DavZ Hosting
+🛡 Garansi  : Replace jika error
+📡 Status   : Server stabil & fast
+
+💳 Pembayaran : DANA / QRIS
+
+🚀 Panel akan dibuat setelah pembayaran berhasil (estimasi 1-5 menit).
+
+🙏 Terima kasih sudah order di DavZ Hosting
+╰━━━━━━━━━━━━━━━━━━━━━━╯`
+}else{
+teks=`╭━━━〔 🔥 DAVZ HOSTING ORDER 🔥 〕━━━╮
+
+📦 Produk   : ${pilih.nama}
+💰 Harga    : Rp ${pilih.harga}
+👤 Nama     : ${nama}
+
+💵 Total    : Rp ${pilih.harga}
+
+⚡ Server   : DavZ Hosting
+🛡 Garansi  : Replace jika error
+📡 Status   : Server stabil & fast
+
+💳 Pembayaran : DANA / QRIS
+
+🚀 Panel akan dibuat setelah pembayaran berhasil (estimasi 1-5 menit).
+
+🙏 Terima kasih sudah order di DavZ Hosting
+╰━━━━━━━━━━━━━━━━━━━━━━╯`
+}
+
+window.open(`https://wa.me/${nomor}?text=${encodeURIComponent(teks)}`)
+}
+
+load()
+
+</script></body>
+</html>
